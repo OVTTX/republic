@@ -36,7 +36,7 @@ export interface FinanceBentoProps {
   style?: React.CSSProperties;
 }
 
-const CSS = `.fpb{font-family:var(--font-geist),Geist,ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;color:#fff;width:100%}
+const CSS = `.fpb{font-family:"Clash Display",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;color:#fff;width:100%}
 .fpb *{box-sizing:border-box}
 .fpb .fpb-c{border-radius:28px}
 .fpb .vbrow{display:flex;justify-content:flex-end;margin-top:16px}
@@ -48,7 +48,7 @@ const CSS = `.fpb{font-family:var(--font-geist),Geist,ui-sans-serif,system-ui,-a
 .fpb .top h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.03em;flex:1}
 .fpb .top h1 span{font-weight:500;color:var(--t3);font-size:15px;letter-spacing:-.01em;margin-left:12px}
 .fpb .seg{display:flex;padding:3px;gap:2px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
-.fpb .seg button{border:0;height:28px;min-width:44px;padding:0 12px;border-radius:11px;background:transparent;color:var(--t2);font:600 12.5px var(--font-geist),Geist,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.fpb .seg button{border:0;height:28px;min-width:44px;padding:0 12px;border-radius:11px;background:transparent;color:var(--t2);font:600 12.5px "Clash Display",sans-serif;cursor:pointer;transition:background .25s,color .25s}
 .fpb .seg button[aria-pressed="true"]{background:#fff;color:#0b0b0c}
 .fpb .seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .fpb .ctrls{display:flex;gap:10px}
@@ -97,14 +97,14 @@ const CSS = `.fpb{font-family:var(--font-geist),Geist,ui-sans-serif,system-ui,-a
 .fpb .cap{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--t2)}
 .fpb .solid .cap{color:rgba(0,0,0,.55)}
 .fpb .big{font-size:40px;font-weight:200;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.fpb .delta{font:600 12.5px var(--font-geist-mono),"Geist Mono",monospace;color:var(--acc);letter-spacing:-.02em}
+.fpb .delta{font:600 12.5px "Clash Display",sans-serif;color:var(--acc);letter-spacing:-.02em}
 .fpb .muted{font-size:12.5px;color:var(--t3);font-weight:500;letter-spacing:-.01em}
-.fpb .chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:11px;background:rgba(0,0,0,.85);color:#fff;font:600 11px var(--font-geist-mono),"Geist Mono",monospace;letter-spacing:-.02em}
+.fpb .chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:11px;background:rgba(0,0,0,.85);color:#fff;font:600 11px "Clash Display",sans-serif;letter-spacing:-.02em}
 .fpb .legend{display:flex;gap:16px;font-size:12px;font-weight:500;color:var(--t2)}
 .fpb .legend span{display:inline-flex;align-items:center;gap:6px}
 .fpb .legend i{width:8px;height:8px;border-radius:50%}
 .fpb .row{display:flex;align-items:center;gap:12px}
-.fpb .mono{font-family:var(--font-geist-mono),"Geist Mono",monospace;font-variant-numeric:tabular-nums}
+.fpb .mono{font-family:"Clash Display",sans-serif;font-variant-numeric:tabular-nums}
 .fpb .dots circle{transition:opacity .26s,transform .26s;transform-box:fill-box;transform-origin:center}
 .fpb .tip{position:fixed;z-index:50;pointer-events:none;background:rgba(14,14,16,.92);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:9px 11px;font-size:12px;
     backdrop-filter:blur(16px);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;white-space:nowrap;min-width:150px}
@@ -113,8 +113,8 @@ const CSS = `.fpb{font-family:var(--font-geist),Geist,ui-sans-serif,system-ui,-a
 .fpb .tip .r{display:flex;justify-content:space-between;gap:14px;align-items:center;line-height:19px}
 .fpb .tip .r span{display:inline-flex;align-items:center;gap:6px;color:var(--t2)}
 .fpb .tip i{width:7px;height:7px;border-radius:50%}
-.fpb .tip b{font:500 12px var(--font-geist-mono),"Geist Mono",monospace}
-.fpb .vb-badge{--vb-on:#6a5cff;display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 12px 0 11px;border-radius:17px;background:#111113;border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font:500 13px/1 var(--font-geist),Geist,sans-serif;letter-spacing:-.02em;box-shadow:0 8px 24px -14px rgba(0,0,0,.25);transition:border-color .25s}
+.fpb .tip b{font:500 12px "Clash Display",sans-serif}
+.fpb .vb-badge{--vb-on:#6a5cff;display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 12px 0 11px;border-radius:17px;background:#111113;border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font:500 13px/1 "Clash Display",sans-serif;letter-spacing:-.02em;box-shadow:0 8px 24px -14px rgba(0,0,0,.25);transition:border-color .25s}
 .fpb .vb-badge:hover{border-color:color-mix(in oklab,var(--vb-on) 45%,transparent)}
 .fpb .vb-mark{display:grid;grid-template-columns:repeat(5,3px);grid-template-rows:repeat(3,3px);gap:2px}
 .fpb .vb-mark i{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.16);transition:background .3s}
@@ -235,8 +235,8 @@ function drawNW(){
     <g mask="url(#nwm)"><path d="${band('fsc')}" fill="${COL.crypto}" opacity=".95"/><path d="${band('fs')}" fill="${COL.stocks}"/><path d="${band('f')}" fill="${COL.fiat}" opacity=".95"/></g>
     ${marks.map((i,k)=>{const x=Math.min(W-40,Math.max(40,X(i)));const t=total(D[i]);return `<g style="opacity:${g>.6?1:0};transition:opacity .4s ${k*.08}s">
       <line x1="${x}" x2="${x}" y1="${top-4}" y2="${Hh-bot+4}" stroke="rgba(0,0,0,.55)" stroke-width="1.5"/>
-      <rect x="${x-38}" y="${top-14}" width="76" height="22" rx="11" fill="#000"/><text x="${x}" y="${top+1}" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="Geist Mono">${money(t,{compact:true})}</text>
-      <rect x="${x-30}" y="${Hh-bot-8}" width="60" height="22" rx="11" fill="#000"/><text x="${x}" y="${Hh-bot+7}" text-anchor="middle" font-size="10.5" font-weight="500" fill="rgba(255,255,255,.7)" font-family="Geist Mono">${D[i].l}</text></g>`}).join('')}
+      <rect x="${x-38}" y="${top-14}" width="76" height="22" rx="11" fill="#000"/><text x="${x}" y="${top+1}" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="Clash Display">${money(t,{compact:true})}</text>
+      <rect x="${x-30}" y="${Hh-bot-8}" width="60" height="22" rx="11" fill="#000"/><text x="${x}" y="${Hh-bot+7}" text-anchor="middle" font-size="10.5" font-weight="500" fill="rgba(255,255,255,.7)" font-family="Clash Display">${D[i].l}</text></g>`}).join('')}
     <line class="hl" y1="${top}" y2="${Hh-bot}" stroke="#fff" stroke-width="1.5" opacity="0"/>
     <rect width="${W}" height="${Hh}" fill="transparent" class="hit"/>`;
   const hit=svg.querySelector('.hit'),hl=svg.querySelector('.hl');
@@ -265,7 +265,7 @@ function updateAlloc(){
   for(let i=0;i<=n;i++){const f=i/n,a=180+f*180,cls=f<=fr.stocks?'stocks':f<=fr.stocks+fr.crypto?'crypto':'fiat';const [x1,y1]=P2(136,a),[x2,y2]=P2(i%7===0?112:118,a);
     s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${COL[cls]}" stroke-opacity="${cls==='fiat'?.35:1}" stroke-width="3.2" stroke-linecap="round" style="opacity:0;animation:tk .4s ${i*12}ms forwards"/>`}
   const inv=Math.round((fr.stocks+fr.crypto)*100);
-  s+=`<text y="-22" text-anchor="middle" font-family="Geist" font-weight="200" font-size="52" fill="#fff" letter-spacing="-2">${inv}<tspan font-size="17" dy="-24" fill="${T2}">%</tspan></text><text y="0" text-anchor="middle" font-size="12" font-weight="500" fill="${T3}" font-family="Geist">alocado</text>`;
+  s+=`<text y="-22" text-anchor="middle" font-family="Clash Display" font-weight="200" font-size="52" fill="#fff" letter-spacing="-2">${inv}<tspan font-size="17" dy="-24" fill="${T2}">%</tspan></text><text y="0" text-anchor="middle" font-size="12" font-weight="500" fill="${T3}" font-family="Clash Display">alocado</text>`;
   svg.innerHTML=`<style>@keyframes tk{to{opacity:1}}</style>`+s;
   al.querySelector('.all').innerHTML=[['Reserva',fr.stocks,p.stocks,'stocks'],['Obras',fr.crypto,p.crypto,'crypto'],['Caixa',fr.fiat,p.fiat,'fiat']].map(([k,f,v,c],i)=>
     `<div class="row" style="height:30px;${i?'border-top:1px solid rgba(255,255,255,.1)':''}"><i style="width:8px;height:8px;border-radius:50%;background:${COL[c]}"></i><span style="flex:1;font-size:13px;font-weight:600">${k}</span><span class="mono muted" style="width:44px;text-align:right">${Math.round(f*100)}%</span><span class="mono" style="width:86px;text-align:right;font-size:13px">${money(v)}</span></div>`).join('');
@@ -287,12 +287,12 @@ cash.innerHTML=`<div class="in-c"><div class="row" style="justify-content:space-
 function updateCash(){const v=nwData[nwData.length-1].fiat*.42,mo=v/2100;tween(cash.querySelector('.csv'),v,x=>money(x));tween(cash.querySelector('.crw'),mo,x=>x.toFixed(1));
   const svg=cash.querySelector('.cst'),W=svg.getBoundingClientRect().width||220,n=36;let s='';
   for(let i=0;i<n;i++){const x=1+i*(W-2)/(n-1),on=i/(n-1)<=mo/12;s+=`<line x1="${x}" x2="${x}" y1="${i%6===0?2:8}" y2="20" stroke="${on?ACC:'rgba(255,255,255,.28)'}" stroke-width="1.6" stroke-linecap="round" style="transition:stroke .2s ${i*14}ms"/>`}
-  svg.innerHTML=s+`<text x="${W}" y="0" dy="-4" text-anchor="end" font-size="10" fill="${T3}" font-family="Geist Mono">12 m</text>`}
+  svg.innerHTML=s+`<text x="${W}" y="0" dy="-4" text-anchor="end" font-size="10" fill="${T3}" font-family="Clash Display">12 m</text>`}
 
 const pay=$id('pay');
 const PAY=data.payments.map(p=>[p.name,p.date,p.amount,p.name.charAt(0)]);
 function updatePay(){pay.innerHTML=`<div class="in-c" style="padding-bottom:14px"><div class="row" style="justify-content:space-between"><div class="cap">Próximas contas</div><span class="mono muted">${money(PAY.reduce((a,p)=>a+p[2],0))}</span></div>
-  <div style="margin-top:10px">${PAY.map(([n,d,v,l],i)=>`<div class="row" style="height:34px;${i?'border-top:1px solid rgba(255,255,255,.08)':''}"><i style="width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.1);display:grid;place-items:center;font:600 11px Geist;font-style:normal">${l}</i><span style="flex:1;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n}</span><span class="muted mono" style="font-size:11.5px">${d}</span><span class="mono" style="width:72px;text-align:right;font-size:13px">${money(v)}</span></div>`).join('')}</div></div>`}
+  <div style="margin-top:10px">${PAY.map(([n,d,v,l],i)=>`<div class="row" style="height:34px;${i?'border-top:1px solid rgba(255,255,255,.08)':''}"><i style="width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.1);display:grid;place-items:center;font:600 11px "Clash Display";font-style:normal">${l}</i><span style="flex:1;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n}</span><span class="muted mono" style="font-size:11.5px">${d}</span><span class="mono" style="width:72px;text-align:right;font-size:13px">${money(v)}</span></div>`).join('')}</div></div>`}
 
 const goals=$id('goals');
 const GO=data.goals.map(g=>[g.name,g.progress,g.target]);
@@ -322,9 +322,9 @@ function updateFlow(instant){
     let s='';
     [0,2,4,6].forEach(v=>{const u=v/RATE[S.ccy],yT=mid-lab-u/max*amp,yB=mid+lab+u/max*amp;
       s+=`<line x1="${L}" x2="${R}" y1="${yT}" y2="${yT}" stroke="${HAIR}"/><line x1="${L}" x2="${R}" y1="${yB}" y2="${yB}" stroke="${HAIR}"/>
-        <text x="${L-12}" y="${yT+3.5}" text-anchor="end" font-size="10" fill="${T3}" font-family="Geist Mono">${v?SYM[S.ccy]+v+'K':'0'}</text><text x="${L-12}" y="${yB+3.5}" text-anchor="end" font-size="10" fill="${T3}" font-family="Geist Mono">${v?SYM[S.ccy]+v+'K':'0'}</text>
+        <text x="${L-12}" y="${yT+3.5}" text-anchor="end" font-size="10" fill="${T3}" font-family="Clash Display">${v?SYM[S.ccy]+v+'K':'0'}</text><text x="${L-12}" y="${yB+3.5}" text-anchor="end" font-size="10" fill="${T3}" font-family="Clash Display">${v?SYM[S.ccy]+v+'K':'0'}</text>
         <line x1="${R+8}" x2="${R+14}" y1="${yT}" y2="${yT}" stroke="${T3}"/><line x1="${R+8}" x2="${R+14}" y1="${yB}" y2="${yB}" stroke="${T3}"/>`});
-    MLAB.forEach((m,i)=>s+=`<text x="${X(i)}" y="${mid+4}" text-anchor="middle" font-size="10.5" font-weight="500" fill="rgba(255,255,255,.75)" font-family="Geist Mono">${m}</text>`);
+    MLAB.forEach((m,i)=>s+=`<text x="${X(i)}" y="${mid+4}" text-anchor="middle" font-size="10.5" font-weight="500" fill="rgba(255,255,255,.75)" font-family="Clash Display">${m}</text>`);
     INC.slice().reverse().forEach((a,k)=>{const j=2-k;s+=`<path d="${path(a,-1)}" fill="none" stroke="#fff" stroke-opacity="${[1,.55,.3][j]}" stroke-width="${j?1.6:2.4}" stroke-linecap="round"/>`});
     SPN.slice().reverse().forEach((a,k)=>{const j=2-k;s+=`<path d="${path(a,1)}" fill="none" stroke="#FFD0E6" stroke-opacity="${[1,.55,.3][j]}" stroke-width="${j?1.6:2.4}" stroke-linecap="round"/>`});
     s+=`<line class="hl" y1="10" y2="${Hh-10}" stroke="#fff" stroke-opacity=".5" opacity="0"/><rect class="hit" x="${L-10}" width="${R-L+20}" height="${Hh}" fill="transparent"/>`;
@@ -367,11 +367,11 @@ st.innerHTML=`${bg(GR.green)}<div class="in-c"><div class="ttl">Fundo reserva</d
 function updateStocks(instant){const v=nwData[nwData.length-1].stocks;if(!instant)tween(st.querySelector('.stv'),v,x=>money(x));
   const svg=st.querySelector('.sts'),W=st.clientWidth-36,Hh=160,pb=18,bw=22,max=5,gap=(W-24-bw*5)/4;svg.setAttribute('width',W);svg.setAttribute('height',Hh);
   const Y=x=>(Hh-pb)*(1-x/max);let s='';
-  [0,2,4].forEach(t=>s+=`<text x="0" y="${Y(t)+3.5}" font-size="9.5" fill="${T3}" font-family="Geist Mono">${t}K</text>`);
+  [0,2,4].forEach(t=>s+=`<text x="0" y="${Y(t)+3.5}" font-size="9.5" fill="${T3}" font-family="Clash Display">${t}K</text>`);
   WV.forEach((x,i)=>{const X=24+i*(bw+gap);const today=i===WV.length-1;
     s+=`<rect x="${X}" y="${Y(max)}" width="${bw}" height="${Hh-pb-Y(max)}" rx="${bw/2}" fill="rgba(0,0,0,.28)"/>
       <rect class="sb" x="${X}" y="${Hh-pb}" width="${bw}" height="0" rx="${bw/2}" fill="${today?ACC:'#fff'}" data-y="${Y(x)}" data-h="${Hh-pb-Y(x)}" style="transition:y .8s var(--ease) ${i*70}ms,height .8s var(--ease) ${i*70}ms"/>
-      <text x="${X+bw/2}" y="${Hh-3}" text-anchor="middle" font-size="10" fill="${today?'#fff':T3}" font-family="Geist Mono">${WK[i]}</text>
+      <text x="${X+bw/2}" y="${Hh-3}" text-anchor="middle" font-size="10" fill="${today?'#fff':T3}" font-family="Clash Display">${WK[i]}</text>
       <rect class="hit" x="${X-4}" y="0" width="${bw+8}" height="${Hh}" fill="transparent" data-i="${i}"/>`});
   svg.innerHTML=s;
   RAF(()=>RAF(()=>svg.querySelectorAll('.sb').forEach(b=>{b.setAttribute('y',b.dataset.y);b.setAttribute('height',b.dataset.h)})));

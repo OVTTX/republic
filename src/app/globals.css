@@ -1,12 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-serif-display: var(--font-instrument-serif), var(--font-cormorant), Georgia, serif;
-  --font-serif-editorial: var(--font-cormorant), var(--font-instrument-serif), Georgia, serif;
-  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif-display: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-serif-editorial: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-sans: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-mono: "Clash Display", system-ui, -apple-system, sans-serif;
 }
 
 :root {
+  --font-clash-display: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-geist: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-geist-mono: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-albert-sans: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-instrument-serif: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-cormorant: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-jakarta: "Clash Display", system-ui, -apple-system, sans-serif;
   --republic-midnight: #010359;
   --republic-deep: #000142;
   --republic-royal: #0212ec;
@@ -18,9 +26,23 @@
 }
 
 html,
+body,
+button,
+input,
+select,
+textarea,
+code,
+pre,
+svg,
+text,
+tspan {
+  font-family: "Clash Display", system-ui, -apple-system, sans-serif;
+}
+
+html,
 body {
   min-height: 100%;
-  background: #010224;
+  background: #000000;
 }
 
 /* Signature Republic backgrounds */

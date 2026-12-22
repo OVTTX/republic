@@ -798,7 +798,7 @@ const STILE = `
   position: relative;
   background: var(--sh-base);
   color: var(--sh-bright);
-  font-family: var(--font-albert-sans), system-ui, sans-serif;
+  font-family: "Clash Display", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 .stone-house *, .stone-house *::before, .stone-house *::after { box-sizing: border-box; }
@@ -887,10 +887,10 @@ const STILE = `
 .stone-house .sh-brand { left: var(--sh-edge); }
 .stone-house .sh-brand .sh-brand-name {
   display: block;
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  font-style: italic;
-  font-size: 28px;
-  font-weight: 400;
+  font-family: "Clash Display", system-ui, sans-serif;
+  font-style: normal;
+  font-size: 24px;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 0.9;
 }
@@ -1008,9 +1008,9 @@ const STILE = `
 
 .stone-house .sh-serif {
   margin: 14px 0 0;
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
+  font-family: "Clash Display", system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 500;
   letter-spacing: -0.015em;
 }
 .stone-house .sh-light-sentence { font-size: clamp(50px, 5.2vw, 100px); line-height: 1; }
