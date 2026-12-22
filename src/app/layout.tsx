@@ -1,10 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import {
+  Albert_Sans,
   Instrument_Serif,
   Cormorant_Garamond,
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
+
+const albertSans = Albert_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-albert-sans",
+  display: "swap",
+});
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -58,9 +66,9 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${instrumentSerif.variable} ${cormorant.variable} ${jakarta.variable}`}
+      className={`${albertSans.variable} ${instrumentSerif.variable} ${cormorant.variable} ${jakarta.variable}`}
     >
-      <body className="font-sans antialiased bg-[#010224] text-white selection:bg-blue-400/30 selection:text-white overflow-x-hidden">
+      <body className="font-sans antialiased bg-[#03051e] text-white selection:bg-blue-400/30 selection:text-white overflow-x-hidden">
         {children}
       </body>
     </html>
