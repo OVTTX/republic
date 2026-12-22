@@ -2,26 +2,30 @@
 
 > *Transforme seu condomínio num país desenvolvido e organizado.*
 
-Aplicação web mobile-first construída em **Next.js (App Router)**, **TypeScript** e **Tailwind CSS**, inspirada na identidade editorial e glassmórfica do conceito **Republic**.
+Aplicação web full-stack de gestão condominial construída com **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS**, **Neon Postgres + Drizzle ORM** e **Better Auth**.
 
-## Funcionalidades incluídas
+## Arquitetura do Site
 
-- **Boas-vindas (`Republic. Prédio Condô.`)**: Tela editorial com entrada para cadastro ou simulação instantânea.
-- **Cadastre-se**: Fluxo rápido com Google / Apple e prévia interativa do app.
-- **Código do Condomínio**: Teclado numérico em vidro fosco, suporte a teclado físico e modo `simule o Republic` (`041928` — Condomínio Jardim Sul | Morumbí).
-- **Dashboard `Seu Republic`**:
-  - **Inbox** direta com portaria, síndico e zeladoria
-  - **Próximos eventos** com lembretes e confirmação de presença (`Lembrar-me` e `mais`)
-  - **Autorizar pessoas** com geração de PIN de portaria e revogação
-  - **Cadastro facial** com simulação de mapeamento biométrico
-  - **Encomendas** com códigos de retirada e histórico
-  - **Avisos** oficiais categorizados
-  - **Suas ocorrências** com abertura de novos chamados e protocolo
-  - **Normas e regras** pesquisáveis do regimento interno
+- **`/`** — Landing Page institucional responsiva com apresentação dos módulos e fluxo Morador vs Síndico/Portaria.
+- **`/cadastro` e `/entrar`** — Autenticação real via **Better Auth** (Email/Senha funcionando de imediato + Google e Apple OAuth configuráveis por variáveis de ambiente).
+- **`/condominio`** — Onboarding multi-tenant real:
+  - **Entrar com código de 6 dígitos** em um condomínio existente informando sua unidade.
+  - **Criar novo condomínio** como Síndico (gera código único de 6 dígitos e inicializa regras e evento de boas-vindas).
+- **`/app`** — App completo do Morador em tela cheia responsiva (`inbox`, `Próximos eventos`, `autorizar pessoas`, `Cadastro facial` com câmera WebRTC, `Encomendas`, `Avisos`, `Suas ocorrências`, `Normas e regras`).
+- **`/admin`** — Painel operacional para **Síndico e Portaria** (código do condomínio, validação de PIN na guarita, registro/baixa de encomendas, gestão de ocorrências, publicação de avisos/eventos, respostas na inbox e controle de papéis).
+- **`/simular`** — Simulação interativa sem necessidade de conta.
 
-## Desenvolvimento local
+## Configuração para Produção (Vercel + Neon Postgres)
 
-```bash
-npm install
-npm run dev
-```
+1. Importe este repositório na Vercel: `https://vercel.com/new/import?s=https://github.com/OVTTX/republic`
+2. No painel do projeto na Vercel, adicione **Neon Postgres** em **Storage** (preenche `DATABASE_URL` automaticamente).
+3. Adicione as variáveis de ambiente (veja `.env.example`):
+   - `DATABASE_URL` (fornecida pelo Neon)
+   - `BETTER_AUTH_SECRET` (chave aleatória de 32+ caracteres)
+   - `BETTER_AUTH_URL` (URL pública do site em produção)
+   - Opcional: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `APPLE_CLIENT_ID`, `APPLE_CLIENT_SECRET`
+4. Crie as tabelas no Neon (e opcionalmente popule o condomínio de exemplo `041928`):
+   ```bash
+   npm run db:push
+   npm run db:seed
+   ```
