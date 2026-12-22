@@ -1,11 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import {
   Albert_Sans,
-  Instrument_Serif,
   Cormorant_Garamond,
+  Geist,
+  Geist_Mono,
+  Instrument_Serif,
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
 
 const albertSans = Albert_Sans({
   subsets: ["latin"],
@@ -50,7 +64,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#010359",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -66,9 +80,9 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${albertSans.variable} ${instrumentSerif.variable} ${cormorant.variable} ${jakarta.variable}`}
+      className={`${geist.variable} ${geistMono.variable} ${albertSans.variable} ${instrumentSerif.variable} ${cormorant.variable} ${jakarta.variable}`}
     >
-      <body className="font-sans antialiased bg-[#03051e] text-white selection:bg-blue-400/30 selection:text-white overflow-x-hidden">
+      <body className="font-sans antialiased bg-black text-white selection:bg-[#E8FF1F]/25 selection:text-white overflow-x-hidden">
         {children}
       </body>
     </html>
