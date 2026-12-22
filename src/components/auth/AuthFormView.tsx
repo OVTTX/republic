@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -16,31 +16,22 @@ import { authClient } from "@/lib/auth-client";
 
 interface AuthFormViewProps {
   mode: "signup" | "signin";
+  databaseConfigured: boolean;
 }
 
-export function AuthFormView({ mode }: AuthFormViewProps) {
+export function AuthFormView({ mode, databaseConfigured }: AuthFormViewProps) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [status, setStatus] = useState<{
-    databaseConfigured: boolean;
-  } | null>(null);
-
-  useEffect(() => {
-    fetch("/api/auth/providers")
-      .then((res) => res.json())
-      .then((data) => setStatus(data))
-      .catch(() => {});
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
-    if (status && !status.databaseConfigured) {
+    if (!databaseConfigured) {
       setError(
         "Banco Neon Postgres ainda não conectado (DATABASE_URL). Configure na Vercel para criar contas reais ou teste em /simular."
       );
@@ -119,7 +110,7 @@ export function AuthFormView({ mode }: AuthFormViewProps) {
             </p>
           </div>
 
-          {status && !status.databaseConfigured && (
+          {!databaseConfigured && (
             <div className="mt-5 flex items-start gap-2.5 rounded-[18px] border border-amber-300/45 bg-amber-400/15 p-3.5 text-[12.5px] leading-relaxed text-amber-100">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
               <div>
