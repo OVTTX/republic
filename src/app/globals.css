@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif-display: var(--font-instrument-serif), var(--font-cormorant), Georgia, serif;
+  --font-serif-editorial: var(--font-cormorant), var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --republic-midnight: #010359;
+  --republic-deep: #000142;
+  --republic-royal: #0212ec;
+  --republic-electric: #0818ff;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #010224;
+}
+
+/* Signature Republic backgrounds */
+.bg-republic-splash {
+  background:
+    radial-gradient(110% 70% at 15% 15%, rgba(16, 36, 200, 0.42) 0%, transparent 58%),
+    radial-gradient(90% 60% at 85% 88%, rgba(28, 52, 230, 0.35) 0%, transparent 62%),
+    linear-gradient(175deg, #00014f 0%, #01035e 52%, #000145 100%);
+}
+
+.bg-republic-signup {
+  background:
+    radial-gradient(95% 55% at 50% 8%, rgba(45, 86, 255, 0.45) 0%, transparent 60%),
+    linear-gradient(180deg, #0212f2 0%, #010ce2 58%, #0108bf 100%);
+}
+
+.bg-republic-code {
+  background:
+    radial-gradient(100% 42% at 50% 0%, rgba(18, 42, 255, 0.95) 0%, rgba(2, 16, 224, 0.72) 45%, transparent 78%),
+    linear-gradient(180deg, #0214ee 0%, #01089e 42%, #000257 82%, #000142 100%);
+}
+
+.bg-republic-dashboard {
+  background:
+    radial-gradient(110% 55% at 75% 8%, rgba(14, 34, 195, 0.38) 0%, transparent 58%),
+    radial-gradient(95% 60% at 15% 92%, rgba(20, 42, 210, 0.32) 0%, transparent 62%),
+    linear-gradient(180deg, #010358 0%, #010461 48%, #00024a 100%);
+}
+
+/* Liquid Glass Surfaces */
+.glass-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(130, 146, 245, 0.24) 0%,
+    rgba(78, 92, 196, 0.16) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 10px 30px rgba(0, 2, 48, 0.35);
+}
+
+.glass-pill-bright {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(165, 180, 255, 0.18) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 10px 28px rgba(0, 4, 96, 0.3);
+}
+
+.glass-card {
+  background: linear-gradient(
+    160deg,
+    rgba(180, 188, 245, 0.32) 0%,
+    rgba(118, 128, 210, 0.24) 55%,
+    rgba(95, 106, 195, 0.28) 100%
+  );
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 12px 34px rgba(0, 2, 54, 0.38);
+}
+
+.glass-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-chip:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.78);
+  transform: translateY(-1px);
+}
+
+.glass-chip:active {
+  transform: scale(0.97);
+}
+
+.glass-keypad {
+  background: linear-gradient(
+    180deg,
+    rgba(222, 226, 255, 0.86) 0%,
+    rgba(205, 212, 248, 0.82) 55%,
+    rgba(195, 200, 232, 0.86) 100%
+  );
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 -10px 36px rgba(0, 2, 48, 0.4);
+}
+
+.glass-key {
+  background: rgba(235, 238, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 2px 6px rgba(10, 16, 80, 0.08);
+  transition: transform 90ms ease, background-color 120ms ease;
+}
+
+.glass-key:hover {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.glass-key:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.glass-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(98, 114, 215, 0.34) 0%,
+    rgba(32, 44, 138, 0.46) 100%
+  );
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 12px 32px rgba(0, 1, 38, 0.52);
+}
+
+/* Smooth screen enter animation */
+@keyframes republicFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes republicSheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-screen-in {
+  animation: republicFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sheet-in {
+  animation: republicSheetUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle custom scrollbar inside scrollable areas */
+.republic-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.republic-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.republic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
