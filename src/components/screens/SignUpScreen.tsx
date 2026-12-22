@@ -5,7 +5,7 @@ import { ChevronLeft } from "lucide-react";
 
 interface SignUpScreenProps {
   defaultName: string;
-  onSelectProvider: (provider: "Google" | "Apple", name: string) => void;
+  onSelectProvider: (provider: "Email", name: string) => void;
   onBack: () => void;
 }
 
@@ -15,11 +15,11 @@ export function SignUpScreen({
   onBack,
 }: SignUpScreenProps) {
   const [name, setName] = useState(defaultName);
-  const [editingName, setEditingName] = useState(false);
 
-  const handleContinue = (provider: "Google" | "Apple") => {
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
     const cleaned = name.trim() || "Vitor";
-    onSelectProvider(provider, cleaned);
+    onSelectProvider("Email", cleaned);
   };
 
   return (
@@ -41,61 +41,27 @@ export function SignUpScreen({
         </h2>
       </div>
 
-      {/* Stacked Google & Apple Glass Pills */}
-      <div className="relative z-20 mt-8 flex w-full flex-col items-center gap-3.5">
-        <button
-          type="button"
-          onClick={() => handleContinue("Google")}
-          className="glass-pill-bright flex h-[54px] w-[206px] cursor-pointer items-center justify-center rounded-full text-[23px] font-semibold tracking-[-0.02em] text-white transition-all duration-200 hover:scale-[1.02] hover:border-white/65 active:scale-[0.98]"
-        >
-          Google
-        </button>
+      {/* Clean Name + Email-style Continue Pill */}
+      <form
+        onSubmit={handleSubmit}
+        className="relative z-20 mt-8 flex w-full max-w-[260px] flex-col items-center gap-3.5"
+      >
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={24}
+          placeholder="Seu nome"
+          className="glass-pill-bright h-[52px] w-full rounded-full px-5 text-center text-[17px] font-normal text-white placeholder-white/65 outline-none focus:border-white/75"
+        />
 
         <button
-          type="button"
-          onClick={() => handleContinue("Apple")}
-          className="glass-pill-bright flex h-[54px] w-[206px] cursor-pointer items-center justify-center rounded-full text-[23px] font-semibold tracking-[-0.02em] text-white transition-all duration-200 hover:scale-[1.02] hover:border-white/65 active:scale-[0.98]"
+          type="submit"
+          className="flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-white text-[18px] font-semibold tracking-[-0.02em] text-[#020856] transition-all duration-200 hover:scale-[1.02] hover:bg-blue-50 active:scale-[0.98]"
         >
-          Apple
+          Continuar
         </button>
-
-        {/* Optional lightweight name customizer */}
-        <div className="mt-1">
-          {editingName ? (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setEditingName(false);
-              }}
-              className="flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-3 py-1 backdrop-blur-md"
-            >
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                maxLength={24}
-                autoFocus
-                placeholder="Seu nome"
-                className="w-28 bg-transparent text-center text-[12px] text-white placeholder-white/60 outline-none"
-              />
-              <button
-                type="submit"
-                className="cursor-pointer rounded-full bg-white/25 px-2 py-0.5 text-[11px] font-medium text-white"
-              >
-                OK
-              </button>
-            </form>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setEditingName(true)}
-              className="cursor-pointer text-[11.5px] font-light text-white/70 transition hover:text-white"
-            >
-              Entrando como <span className="font-medium text-white">{name || "Vitor"}</span> · alterar
-            </button>
-          )}
-        </div>
-      </div>
+      </form>
 
       {/* Signature Angled iPhone 16 Pro Hardware Preview */}
       <div className="pointer-events-none relative z-10 mt-auto -mb-14 flex w-full justify-center pt-5">

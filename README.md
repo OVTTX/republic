@@ -7,7 +7,7 @@ Aplicação web full-stack de gestão condominial construída com **Next.js 15 (
 ## Arquitetura do Site
 
 - **`/`** — Landing Page institucional responsiva com apresentação dos módulos e fluxo Morador vs Síndico/Portaria.
-- **`/cadastro` e `/entrar`** — Autenticação real via **Better Auth** (Email/Senha funcionando de imediato + Google e Apple OAuth configuráveis por variáveis de ambiente).
+- **`/cadastro` e `/entrar`** — Autenticação real via **Better Auth** com e-mail e senha.
 - **`/condominio`** — Onboarding multi-tenant real:
   - **Entrar com código de 6 dígitos** em um condomínio existente informando sua unidade.
   - **Criar novo condomínio** como Síndico (gera código único de 6 dígitos e inicializa regras e evento de boas-vindas).

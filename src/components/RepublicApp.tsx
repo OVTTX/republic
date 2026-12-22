@@ -60,7 +60,7 @@ export function RepublicApp() {
     }, 2600);
   };
 
-  const handleSelectProvider = (provider: "Google" | "Apple", name: string) => {
+  const handleSelectProvider = (provider: "Email", name: string) => {
     setState((prev) => ({
       ...prev,
       provider,

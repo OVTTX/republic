@@ -25,10 +25,8 @@ export function AuthFormView({ mode }: AuthFormViewProps) {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
   const [status, setStatus] = useState<{
     databaseConfigured: boolean;
-    providers: { google: boolean; apple: boolean };
   } | null>(null);
 
   useEffect(() => {
@@ -38,45 +36,9 @@ export function AuthFormView({ mode }: AuthFormViewProps) {
       .catch(() => {});
   }, []);
 
-  const handleSocial = async (provider: "google" | "apple") => {
-    setError(null);
-    setInfo(null);
-
-    if (status && !status.databaseConfigured) {
-      setError(
-        "Conecte o banco Neon Postgres (DATABASE_URL) na Vercel para ativar contas reais, ou clique em 'Simular o Republic' abaixo."
-      );
-      return;
-    }
-
-    const enabled = status?.providers?.[provider];
-    if (!enabled) {
-      setInfo(
-        `Login com ${provider === "google" ? "Google" : "Apple"} está pronto no código — basta adicionar ${
-          provider === "google"
-            ? "GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET"
-            : "APPLE_CLIENT_ID e APPLE_CLIENT_SECRET"
-        } nas variáveis da Vercel. Enquanto isso, crie ou acesse sua conta real com e-mail e senha abaixo!`
-      );
-      return;
-    }
-
-    setLoading(true);
-    try {
-      await authClient.signIn.social({
-        provider,
-        callbackURL: "/condominio",
-      });
-    } catch {
-      setError("Não foi possível iniciar o login social.");
-      setLoading(false);
-    }
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setInfo(null);
 
     if (status && !status.databaseConfigured) {
       setError(
@@ -152,7 +114,7 @@ export function AuthFormView({ mode }: AuthFormViewProps) {
             </h1>
             <p className="mt-1 text-[13.5px] font-light text-white/75">
               {mode === "signup"
-                ? "Crie sua conta real para entrar ou cadastrar seu condomínio."
+                ? "Crie sua conta para entrar ou cadastrar seu condomínio."
                 : "Acesse seu condomínio, portaria e avisos em tempo real."}
             </p>
           </div>
@@ -166,8 +128,7 @@ export function AuthFormView({ mode }: AuthFormViewProps) {
                 </p>
                 <p className="mt-0.5 text-amber-100/90">
                   Adicione <code className="rounded bg-black/25 px-1">DATABASE_URL</code> e{" "}
-                  <code className="rounded bg-black/25 px-1">BETTER_AUTH_SECRET</code> na Vercel e rode{" "}
-                  <code className="rounded bg-black/25 px-1">npm run db:push</code>. Enquanto isso, você pode{" "}
+                  <code className="rounded bg-black/25 px-1">BETTER_AUTH_SECRET</code> na Vercel. Enquanto isso, você pode{" "}
                   <Link href="/simular" className="underline">
                     simular o Republic
                   </Link>
@@ -177,38 +138,10 @@ export function AuthFormView({ mode }: AuthFormViewProps) {
             </div>
           )}
 
-          {/* Signature Google & Apple Glass Pills */}
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => handleSocial("google")}
-              className="glass-pill-bright flex h-[52px] cursor-pointer items-center justify-center rounded-full text-[19px] font-semibold tracking-[-0.02em] text-white transition hover:scale-[1.01] hover:border-white/65 disabled:opacity-60"
-            >
-              Google
-            </button>
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => handleSocial("apple")}
-              className="glass-pill-bright flex h-[52px] cursor-pointer items-center justify-center rounded-full text-[19px] font-semibold tracking-[-0.02em] text-white transition hover:scale-[1.01] hover:border-white/65 disabled:opacity-60"
-            >
-              Apple
-            </button>
-          </div>
-
-          <div className="my-5 flex items-center gap-3">
-            <div className="h-px flex-1 bg-white/25" />
-            <span className="text-[11.5px] font-light uppercase tracking-widest text-white/65">
-              ou com e-mail
-            </span>
-            <div className="h-px flex-1 bg-white/25" />
-          </div>
-
           {/* Email & Password Form */}
           <form
             onSubmit={handleSubmit}
-            className="glass-card space-y-3.5 rounded-[26px] p-5 sm:p-6"
+            className="glass-card mt-6 space-y-3.5 rounded-[26px] p-5 sm:p-6"
           >
             {mode === "signup" && (
               <div>
@@ -267,12 +200,6 @@ export function AuthFormView({ mode }: AuthFormViewProps) {
             {error && (
               <p className="rounded-[14px] border border-rose-300/45 bg-rose-500/20 px-3.5 py-2.5 text-[12.5px] text-rose-100">
                 {error}
-              </p>
-            )}
-
-            {info && (
-              <p className="rounded-[14px] border border-sky-200/40 bg-sky-400/20 px-3.5 py-2.5 text-[12.5px] text-blue-50">
-                {info}
               </p>
             )}
 

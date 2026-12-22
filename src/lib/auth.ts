@@ -5,39 +5,8 @@ import { headers } from "next/headers";
 import { getDb, isDatabaseConfigured } from "@/db";
 import * as schema from "@/db/schema";
 
-export function getSocialProvidersStatus() {
-  return {
-    google: Boolean(
-      process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
-    ),
-    apple: Boolean(
-      process.env.APPLE_CLIENT_ID && process.env.APPLE_CLIENT_SECRET
-    ),
-  };
-}
-
 function createAuth() {
   const db = getDb();
-  const socialStatus = getSocialProvidersStatus();
-
-  const socialProviders: Record<
-    string,
-    { clientId: string; clientSecret: string }
-  > = {};
-
-  if (socialStatus.google) {
-    socialProviders.google = {
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-    };
-  }
-
-  if (socialStatus.apple) {
-    socialProviders.apple = {
-      clientId: process.env.APPLE_CLIENT_ID!,
-      clientSecret: process.env.APPLE_CLIENT_SECRET!,
-    };
-  }
 
   return betterAuth({
     database: drizzleAdapter(db, {
@@ -52,8 +21,6 @@ function createAuth() {
       enabled: true,
       minPasswordLength: 6,
     },
-    socialProviders:
-      Object.keys(socialProviders).length > 0 ? socialProviders : undefined,
     session: {
       cookieCache: {
         enabled: true,

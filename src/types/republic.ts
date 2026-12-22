@@ -90,7 +90,7 @@ export interface InboxMessage {
 export interface RepublicState {
   screen: ScreenId;
   userName: string;
-  provider: "Google" | "Apple" | null;
+  provider: "Email" | null;
   condo: CondoInfo;
   facialRegistered: boolean;
   facialUpdatedAt: string | null;
