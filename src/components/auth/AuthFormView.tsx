@@ -33,7 +33,7 @@ export function AuthFormView({ mode, databaseConfigured }: AuthFormViewProps) {
 
     if (!databaseConfigured) {
       setError(
-        "Banco Neon Postgres ainda não conectado (DATABASE_URL). Configure na Vercel para criar contas reais ou teste em /simular."
+        "Banco Neon Postgres ainda não conectado (DATABASE_URL). Configure na Vercel para ativar as contas."
       );
       return;
     }
@@ -83,13 +83,6 @@ export function AuthFormView({ mode, databaseConfigured }: AuthFormViewProps) {
           <ChevronLeft className="h-4 w-4" />
           Voltar
         </Link>
-
-        <Link
-          href="/simular"
-          className="text-[13px] font-light text-white/80 underline-offset-4 transition hover:text-white hover:underline"
-        >
-          Simular sem conta
-        </Link>
       </div>
 
       {/* Main Content */}
@@ -119,11 +112,7 @@ export function AuthFormView({ mode, databaseConfigured }: AuthFormViewProps) {
                 </p>
                 <p className="mt-0.5 text-amber-100/90">
                   Adicione <code className="rounded bg-black/25 px-1">DATABASE_URL</code> e{" "}
-                  <code className="rounded bg-black/25 px-1">BETTER_AUTH_SECRET</code> na Vercel. Enquanto isso, você pode{" "}
-                  <Link href="/simular" className="underline">
-                    simular o Republic
-                  </Link>
-                  .
+                  <code className="rounded bg-black/25 px-1">BETTER_AUTH_SECRET</code> na Vercel para ativar o cadastro.
                 </p>
               </div>
             </div>

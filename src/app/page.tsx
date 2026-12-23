@@ -38,9 +38,6 @@ export default async function LandingPage() {
                 </Link>
               </>
             )}
-            <Link href="/simular" className="hover:text-white">
-              Simular
-            </Link>
           </div>
         </div>
       </footer>

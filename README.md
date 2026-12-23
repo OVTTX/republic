@@ -12,8 +12,7 @@ Aplicação web full-stack de gestão condominial construída com **Next.js 15 (
   - **Entrar com código de 6 dígitos** em um condomínio existente informando sua unidade.
   - **Criar novo condomínio** como Síndico (gera código único de 6 dígitos e inicializa regras e evento de boas-vindas).
 - **`/app`** — App completo do Morador em tela cheia responsiva (`inbox`, `Próximos eventos`, `autorizar pessoas`, `Cadastro facial` com câmera WebRTC, `Encomendas`, `Avisos`, `Suas ocorrências`, `Normas e regras`).
-- **`/admin`** — Painel operacional para **Síndico e Portaria** (código do condomínio, validação de PIN na guarita, registro/baixa de encomendas, gestão de ocorrências, publicação de avisos/eventos, respostas na inbox e controle de papéis).
-- **`/simular`** — Simulação interativa sem necessidade de conta.
+- **`/admin`** — Painel operacional para **Síndico e Portaria** (código do condomínio, validação de PIN na guarita, registro/baixa de encomendas, gestão de ocorrências, publicação de avisos/eventos, respostas na inbox, balanço financeiro e controle de papéis).
 
 ## Configuração para Produção (Vercel + Neon Postgres)
 

@@ -367,13 +367,6 @@ export function CondoOnboardingClient({
                         "Continuar"
                       )}
                     </button>
-
-                    <Link
-                      href="/simular"
-                      className="text-[13px] font-light text-white/75 underline-offset-4 hover:text-white hover:underline"
-                    >
-                      simule o Republic sem código
-                    </Link>
                   </div>
                 </form>
               ) : (

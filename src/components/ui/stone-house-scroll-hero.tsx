@@ -502,16 +502,13 @@ function Residence({ isAuthenticated }: { isAuthenticated: boolean }) {
               <ArrowRight size={16} strokeWidth={1.6} aria-hidden />
             </Link>
 
-            <div className="sh-sub-links">
-              {!isAuthenticated && (
+            {!isAuthenticated && (
+              <div className="sh-sub-links">
                 <Link href="/entrar" className="sh-ghost-link">
-                  Entrar
+                  Já tenho conta · Entrar
                 </Link>
-              )}
-              <Link href="/simular" className="sh-ghost-link">
-                Simular o Republic
-              </Link>
-            </div>
+              </div>
+            )}
           </motion.div>
         </motion.div>
       </div>
@@ -538,9 +535,11 @@ const Stills = ({ isAuthenticated }: { isAuthenticated: boolean }) => (
         </span>
         <ArrowRight size={16} strokeWidth={1.6} aria-hidden />
       </Link>
-      <Link href="/simular" className="sh-ghost-link">
-        Simular o Republic
-      </Link>
+      {!isAuthenticated && (
+        <Link href="/entrar" className="sh-ghost-link">
+          Entrar
+        </Link>
+      )}
     </div>
   </div>
 );
@@ -1852,9 +1851,6 @@ export function StoneHouseScrollHero({
 
       {/* Always-accessible Republic Glass Navigation Pill */}
       <nav className="sh-top-actions" aria-label="Acesso rápido Republic">
-        <Link href="/simular" className="sh-nav-link sh-nav-hide-sm">
-          Simular
-        </Link>
         {isAuthenticated ? (
           <Link href="/app" className="sh-nav-primary">
             Abrir meu Republic
