@@ -10,6 +10,11 @@ import {
   seedNewCondoDefaults,
   setActiveMembership,
 } from "@/lib/condo-server";
+import {
+  isGenericSyndicEmail,
+  linkGenericSyndicToCondo,
+  syncGenericSyndicMemberships,
+} from "@/lib/generic-syndic";
 
 const createCondoSchema = z.object({
   name: z.string().trim().min(3, "Informe o nome do condomínio").max(80),
@@ -22,6 +27,10 @@ const createCondoSchema = z.object({
 export async function GET() {
   const ctx = await requireAuthContext();
   if ("error" in ctx) return ctx.error;
+
+  if (isGenericSyndicEmail(ctx.user.email)) {
+    await syncGenericSyndicMemberships(ctx.user.id);
+  }
 
   const db = getDb();
   const rows = await db
@@ -87,6 +96,7 @@ export async function POST(request: Request) {
     });
 
     await setActiveMembership(ctx.user.id, membershipId);
+    await linkGenericSyndicToCondo(condoId);
     await seedNewCondoDefaults(
       condoId,
       createdCondo.name,

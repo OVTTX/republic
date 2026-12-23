@@ -2,6 +2,10 @@ import { toNextJsHandler } from "better-auth/next-js";
 import { NextResponse } from "next/server";
 import { isDatabaseConfigured } from "@/db";
 import { getAuth } from "@/lib/auth";
+import {
+  ensureGenericSyndicUser,
+  isGenericSyndicEmail,
+} from "@/lib/generic-syndic";
 
 export async function GET(request: Request) {
   if (!isDatabaseConfigured()) {
@@ -28,5 +32,19 @@ export async function POST(request: Request) {
       { status: 503 }
     );
   }
+
+  // Auto-provision the generic Syndic account on first sign-in attempt
+  if (request.url.includes("/sign-in/email")) {
+    try {
+      const cloned = request.clone();
+      const body = (await cloned.json()) as { email?: string } | null;
+      if (isGenericSyndicEmail(body?.email)) {
+        await ensureGenericSyndicUser();
+      }
+    } catch {
+      // Let Better Auth handle malformed JSON
+    }
+  }
+
   return toNextJsHandler(getAuth()).POST(request);
 }

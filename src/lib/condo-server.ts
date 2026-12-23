@@ -11,6 +11,10 @@ import {
 } from "@/db/schema";
 import { getServerSession } from "@/lib/auth";
 import { CONDO_RULES } from "@/data/republicData";
+import {
+  isGenericSyndicEmail,
+  syncGenericSyndicMemberships,
+} from "@/lib/generic-syndic";
 
 export function makeId(prefix: string): string {
   return `${prefix}_${crypto.randomBytes(8).toString("hex")}`;
@@ -118,6 +122,10 @@ export async function requireActiveCondoContext() {
     return { error: authResult.error };
   }
   const { session, user } = authResult;
+
+  if (isGenericSyndicEmail(user.email)) {
+    await syncGenericSyndicMemberships(user.id);
+  }
 
   const db = getDb();
   const rows = await db

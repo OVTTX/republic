@@ -3,6 +3,10 @@ import { redirect } from "next/navigation";
 import { getDb, isDatabaseConfigured } from "@/db";
 import { condos, memberships } from "@/db/schema";
 import { getServerSession } from "@/lib/auth";
+import {
+  isGenericSyndicEmail,
+  syncGenericSyndicMemberships,
+} from "@/lib/generic-syndic";
 import { CondoOnboardingClient } from "@/components/condo/CondoOnboardingClient";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +19,10 @@ export default async function CondominioPage() {
   const session = await getServerSession();
   if (!session?.user) {
     redirect("/entrar");
+  }
+
+  if (isGenericSyndicEmail(session.user.email)) {
+    await syncGenericSyndicMemberships(session.user.id);
   }
 
   const db = getDb();

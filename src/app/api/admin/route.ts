@@ -90,6 +90,13 @@ export async function GET() {
   return NextResponse.json({
     condo: ctx.condo,
     membership: ctx.membership,
+    allMemberships: ctx.allMemberships.map((m) => ({
+      id: m.membership.id,
+      role: m.membership.role,
+      unit: m.membership.unit,
+      isActive: m.membership.isActive,
+      condo: m.condo,
+    })),
     members: memberRows,
     authorizations: allAuths,
     packages: allPackages,
