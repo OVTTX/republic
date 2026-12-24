@@ -5,12 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   ChevronLeft,
   Loader2,
-  Lock,
-  Mail,
-  User,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 
@@ -21,6 +19,7 @@ interface AuthFormViewProps {
 
 export function AuthFormView({ mode, databaseConfigured }: AuthFormViewProps) {
   const router = useRouter();
+  const [step, setStep] = useState<"email" | "password">("email");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,6 +34,16 @@ export function AuthFormView({ mode, databaseConfigured }: AuthFormViewProps) {
       setError(
         "Banco Neon Postgres ainda não conectado (DATABASE_URL). Configure na Vercel para ativar as contas."
       );
+      return;
+    }
+
+    // Two-step sleek flow on desktop/mobile login matching the single-pill design
+    if (mode === "signin" && step === "email") {
+      if (!email.trim() || !email.includes("@")) {
+        setError("Digite um e-mail válido para continuar.");
+        return;
+      }
+      setStep("password");
       return;
     }
 
@@ -73,181 +82,285 @@ export function AuthFormView({ mode, databaseConfigured }: AuthFormViewProps) {
   };
 
   return (
-    <div className="bg-republic-signup relative flex min-h-screen w-full flex-col overflow-hidden text-white">
-      {/* Top Bar */}
-      <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-5 pt-6 sm:px-8">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[13px] font-light text-white/90 transition hover:bg-white/20"
-        >
-          <ChevronLeft className="h-4 w-4" />
-          Voltar
-        </Link>
+    <div className="relative min-h-screen w-full overflow-hidden bg-[#010935] text-white">
+      {/* Signature Diagonal Cobalt-to-Ice Light Beam Background */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Base deep midnight sapphire gradient */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(65% 60% at 88% 82%, #dff6ff 0%, #9ee1ff 24%, #2b86f7 52%, #05228a 74%, #010935 100%)",
+          }}
+        />
+        {/* Upper-left / lower-left deep cobalt contrast */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(62% 72% at 14% 78%, rgba(1, 8, 46, 0.96) 0%, rgba(2, 16, 78, 0.85) 42%, transparent 74%)",
+          }}
+        />
+        {/* Top-center dark navy shadow above the diagonal beam */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(52% 48% at 44% 12%, rgba(1, 10, 56, 0.94) 0%, rgba(2, 20, 96, 0.72) 48%, transparent 78%)",
+          }}
+        />
+        {/* Diagonal crisp glowing light beam slicing top-left to bottom-right */}
+        <div
+          className="absolute -left-[18%] top-[18%] h-[220px] w-[155%] origin-center rotate-[38deg] blur-[38px]"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(64,148,255,0.28) 0%, rgba(118,195,255,0.82) 34%, rgba(215,244,255,0.98) 64%, rgba(255,255,255,0.96) 100%)",
+          }}
+        />
+        {/* Fine bright razor core inside the diagonal beam */}
+        <div
+          className="absolute -left-[15%] top-[23%] h-[42px] w-[150%] origin-center rotate-[38deg] blur-[14px]"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(120,196,255,0.2) 0%, rgba(188,232,255,0.88) 42%, rgba(255,255,255,0.98) 78%, rgba(255,255,255,0.9) 100%)",
+          }}
+        />
+        {/* Soft upper-right ice sheen */}
+        <div
+          className="absolute -right-[10%] -top-[10%] h-[52%] w-[44%] rounded-full blur-[90px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(132, 206, 255, 0.55) 0%, rgba(42, 118, 240, 0.18) 55%, transparent 100%)",
+          }}
+        />
       </div>
 
-      {/* Main Content */}
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-2">
-        {/* Auth Card */}
-        <div className="mx-auto w-full max-w-[420px]">
-          <div className="text-center lg:text-left">
-            <p className="font-[family-name:var(--font-instrument-serif)] italic text-[36px] leading-none text-white/95">
-              Republic.
-            </p>
-            <h1 className="mt-2 text-[28px] font-light tracking-[-0.02em] text-white">
-              {mode === "signup" ? "Cadastre-se" : "Entrar na sua conta"}
-            </h1>
-            <p className="mt-1 text-[13.5px] font-light text-white/75">
-              {mode === "signup"
-                ? "Crie sua conta para entrar ou cadastrar seu condomínio."
-                : "Acesse seu condomínio, portaria e avisos em tempo real."}
-            </p>
+      {/* 50 / 50 Full-Height Desktop Split Layout */}
+      <div className="relative z-10 grid min-h-screen w-full grid-cols-1 lg:grid-cols-2">
+        {/* LEFT COLUMN (Desktop): Back button + Bottom-left Manifesto */}
+        <div className="hidden flex-col justify-between p-10 xl:p-14 lg:flex">
+          <div>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[13px] font-medium text-white/90 backdrop-blur-md transition hover:bg-white/20"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              Voltar
+            </Link>
           </div>
 
-          {!databaseConfigured && (
-            <div className="mt-5 flex items-start gap-2.5 rounded-[18px] border border-amber-300/45 bg-amber-400/15 p-3.5 text-[12.5px] leading-relaxed text-amber-100">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-              <div>
-                <p className="font-medium text-white">
-                  Banco Neon Postgres aguardando conexão
-                </p>
-                <p className="mt-0.5 text-amber-100/90">
-                  Adicione <code className="rounded bg-black/25 px-1">DATABASE_URL</code> e{" "}
-                  <code className="rounded bg-black/25 px-1">BETTER_AUTH_SECRET</code> na Vercel para ativar o cadastro.
-                </p>
-              </div>
-            </div>
-          )}
+          <div className="max-w-[540px] pb-2">
+            <p className="text-[44px] font-light leading-[1.08] tracking-[-0.03em] text-white xl:text-[52px]">
+              Transforme seu condomínio
+              <br />
+              num país organizado.
+            </p>
+          </div>
+        </div>
 
-          {/* Email & Password Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="glass-card mt-6 space-y-3.5 rounded-[26px] p-5 sm:p-6"
-          >
-            {mode === "signup" && (
-              <div>
-                <label className="mb-1.5 block text-[12px] font-light text-white/80">
-                  Seu nome
-                </label>
-                <div className="relative">
-                  <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
+        {/* RIGHT COLUMN: Full-Height Frosted Glass Panel */}
+        <div
+          className="relative flex min-h-screen flex-col justify-between px-6 py-8 sm:px-12 sm:py-12 lg:border-l lg:border-white/30 lg:px-14 lg:py-14 xl:px-16"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.14) 55%, rgba(255,255,255,0.22) 100%)",
+            backdropFilter: "blur(24px)",
+            WebkitBackdropFilter: "blur(24px)",
+          }}
+        >
+          {/* Mobile top back link */}
+          <div className="mb-6 flex items-center justify-between lg:hidden">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[12.5px] font-medium text-white backdrop-blur-md"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              Voltar
+            </Link>
+          </div>
+
+          {/* Top Giant Display Brand Lockup */}
+          <div className="mx-auto w-full max-w-[540px] pt-2 text-center lg:pt-4">
+            <p className="text-[36px] font-medium leading-[0.98] tracking-[-0.03em] text-white sm:text-[48px] xl:text-[58px]">
+              Conheça o
+            </p>
+            <h1 className="mt-1 text-[58px] font-bold leading-[0.9] tracking-[-0.035em] text-white sm:text-[78px] xl:text-[92px]">
+              REPUBLIC
+            </h1>
+          </div>
+
+          {/* Mobile manifesto preview */}
+          <p className="mx-auto my-6 max-w-sm text-center text-[16px] font-light text-white/85 lg:hidden">
+            Transforme seu condomínio num país organizado.
+          </p>
+
+          {/* Bottom Interactive Auth Area */}
+          <div className="mx-auto mt-auto w-full max-w-[540px] pb-2 pt-8">
+            {!databaseConfigured && (
+              <div className="mb-5 flex items-start gap-2.5 rounded-[20px] border border-amber-300/60 bg-[#07154a]/80 p-3.5 text-[12.5px] leading-relaxed text-amber-100 backdrop-blur-md">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                <div>
+                  <p className="font-semibold text-white">
+                    Banco Neon Postgres aguardando conexão
+                  </p>
+                  <p className="mt-0.5 text-amber-100/90">
+                    Adicione{" "}
+                    <code className="rounded bg-black/30 px-1">DATABASE_URL</code>{" "}
+                    e{" "}
+                    <code className="rounded bg-black/30 px-1">
+                      BETTER_AUTH_SECRET
+                    </code>{" "}
+                    na Vercel.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <div className="mb-3 flex items-center justify-between px-1">
+              <h2 className="text-[24px] font-medium tracking-[-0.02em] text-white drop-shadow-[0_1px_10px_rgba(2,18,75,0.28)] sm:text-[28px]">
+                {mode === "signin" ? "Faça Log-in" : "Cadastre-se"}
+              </h2>
+
+              {mode === "signin" && step === "password" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStep("email");
+                    setError(null);
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#071a4a]/25 px-3 py-1 text-[12px] font-medium text-[#041438] backdrop-blur-md transition hover:bg-[#071a4a]/35"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  {email}
+                </button>
+              )}
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-3">
+              {mode === "signin" ? (
+                step === "email" ? (
+                  /* Exact signature single pill + circular arrow button */
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="email"
+                      required
+                      autoFocus
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="seuemail@republic.com"
+                      className="h-[64px] min-w-0 flex-1 rounded-full border border-white/30 bg-[#3a546e]/40 px-7 text-[18px] font-normal text-white placeholder-white/85 backdrop-blur-xl outline-none transition focus:border-white/75 focus:bg-[#2c4560]/50 sm:h-[68px] sm:text-[21px]"
+                    />
+                    <button
+                      type="submit"
+                      aria-label="Continuar para senha"
+                      className="flex h-[64px] w-[64px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-[#3a546e]/40 text-white backdrop-blur-xl transition hover:scale-[1.03] hover:border-white/70 hover:bg-[#2c4560]/55 active:scale-[0.97] sm:h-[68px] sm:w-[68px]"
+                    >
+                      <ArrowRight className="h-6 w-6 stroke-[1.8]" />
+                    </button>
+                  </div>
+                ) : (
+                  /* Password pill + circular arrow submit */
+                  <div className="flex items-center gap-3 animate-screen-in">
+                    <input
+                      type="password"
+                      required
+                      autoFocus
+                      minLength={6}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Digite sua senha"
+                      className="h-[64px] min-w-0 flex-1 rounded-full border border-white/30 bg-[#3a546e]/45 px-7 text-[18px] font-normal text-white placeholder-white/85 backdrop-blur-xl outline-none transition focus:border-white/75 focus:bg-[#2c4560]/55 sm:h-[68px] sm:text-[21px]"
+                    />
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      aria-label="Entrar no Republic"
+                      className="flex h-[64px] w-[64px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-[#051854]/80 text-white backdrop-blur-xl transition hover:scale-[1.03] hover:bg-[#051854] active:scale-[0.97] disabled:opacity-65 sm:h-[68px] sm:w-[68px]"
+                    >
+                      {loading ? (
+                        <Loader2 className="h-6 w-6 animate-spin" />
+                      ) : (
+                        <ArrowRight className="h-6 w-6 stroke-[1.8]" />
+                      )}
+                    </button>
+                  </div>
+                )
+              ) : (
+                /* Sign-up frosted pills matching the exact same pill + circular arrow aesthetic */
+                <>
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Ex: Vitor Oliveira"
-                    className="w-full rounded-[16px] border border-white/25 bg-white/10 py-3 pl-10 pr-4 text-[14px] text-white placeholder-white/50 outline-none focus:border-white/70"
+                    placeholder="Seu nome completo"
+                    className="h-[58px] w-full rounded-full border border-white/30 bg-[#3a546e]/40 px-7 text-[17px] font-normal text-white placeholder-white/85 backdrop-blur-xl outline-none transition focus:border-white/75 focus:bg-[#2c4560]/55"
                   />
-                </div>
-              </div>
-            )}
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="seuemail@republic.com"
+                    className="h-[58px] w-full rounded-full border border-white/30 bg-[#3a546e]/40 px-7 text-[17px] font-normal text-white placeholder-white/85 backdrop-blur-xl outline-none transition focus:border-white/75 focus:bg-[#2c4560]/55"
+                  />
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="password"
+                      required
+                      minLength={6}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Crie uma senha (6+ dígitos)"
+                      className="h-[60px] min-w-0 flex-1 rounded-full border border-white/30 bg-[#3a546e]/42 px-7 text-[17px] font-normal text-white placeholder-white/85 backdrop-blur-xl outline-none transition focus:border-white/75 focus:bg-[#2c4560]/55"
+                    />
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      aria-label="Criar minha conta"
+                      className="flex h-[60px] w-[60px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-[#051854]/80 text-white backdrop-blur-xl transition hover:scale-[1.03] hover:bg-[#051854] active:scale-[0.97] disabled:opacity-65"
+                    >
+                      {loading ? (
+                        <Loader2 className="h-5 w-5 animate-spin" />
+                      ) : (
+                        <ArrowRight className="h-6 w-6 stroke-[1.8]" />
+                      )}
+                    </button>
+                  </div>
+                </>
+              )}
 
-            <div>
-              <label className="mb-1.5 block text-[12px] font-light text-white/80">
-                E-mail
-              </label>
-              <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="voce@exemplo.com"
-                  className="w-full rounded-[16px] border border-white/25 bg-white/10 py-3 pl-10 pr-4 text-[14px] text-white placeholder-white/50 outline-none focus:border-white/70"
-                />
-              </div>
-            </div>
+              {error && (
+                <p className="rounded-[18px] border border-rose-300/60 bg-[#3a0a18]/80 px-4 py-2.5 text-[13px] font-medium text-rose-100 backdrop-blur-md">
+                  {error}
+                </p>
+              )}
+            </form>
 
-            <div>
-              <label className="mb-1.5 block text-[12px] font-light text-white/80">
-                Senha
-              </label>
-              <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
-                <input
-                  type="password"
-                  required
-                  minLength={6}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Mínimo de 6 caracteres"
-                  className="w-full rounded-[16px] border border-white/25 bg-white/10 py-3 pl-10 pr-4 text-[14px] text-white placeholder-white/50 outline-none focus:border-white/70"
-                />
-              </div>
-            </div>
-
-            {error && (
-              <p className="rounded-[14px] border border-rose-300/45 bg-rose-500/20 px-3.5 py-2.5 text-[12.5px] text-rose-100">
-                {error}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-white py-3.5 text-[15px] font-semibold text-[#020856] transition hover:bg-blue-50 disabled:opacity-65"
-            >
-              {loading ? (
+            {/* Footer Micro-Link (dark crisp ink over bright bottom icy glass) */}
+            <p className="mt-5 text-center text-[13.5px] font-medium text-[#041230]">
+              {mode === "signin" ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Processando...
+                  Quer ser Republic?{" "}
+                  <Link
+                    href="/cadastro"
+                    className="font-semibold underline underline-offset-4 transition hover:opacity-75"
+                  >
+                    Cadastre-se agora.
+                  </Link>
                 </>
               ) : (
                 <>
-                  {mode === "signup" ? "Criar minha conta" : "Entrar no Republic"}
-                  <ArrowRight className="h-4 w-4" />
+                  Já tem conta?{" "}
+                  <Link
+                    href="/entrar"
+                    className="font-semibold underline underline-offset-4 transition hover:opacity-75"
+                  >
+                    Faça Log-in.
+                  </Link>
                 </>
               )}
-            </button>
-          </form>
-
-          <p className="mt-5 text-center text-[13px] font-light text-white/80">
-            {mode === "signup" ? (
-              <>
-                Já tem conta?{" "}
-                <Link href="/entrar" className="font-medium text-white underline">
-                  Entrar
-                </Link>
-              </>
-            ) : (
-              <>
-                Ainda não tem conta?{" "}
-                <Link
-                  href="/cadastro"
-                  className="font-medium text-white underline"
-                >
-                  Cadastre-se
-                </Link>
-              </>
-            )}
-          </p>
-        </div>
-
-        {/* Right Editorial Phone Visual (Desktop) */}
-        <div className="pointer-events-none hidden items-center justify-center lg:flex">
-          <div
-            className="relative h-[520px] w-[280px] rounded-[50px] p-[10px] shadow-[0_32px_90px_rgba(0,0,48,0.65)]"
-            style={{
-              transform: "perspective(950px) rotateY(-12deg) rotateZ(4deg)",
-              background:
-                "linear-gradient(140deg, #4b505f 0%, #171920 18%, #07080b 52%, #2f333f 84%, #111218 100%)",
-            }}
-          >
-            <div className="relative h-full w-full overflow-hidden rounded-[40px] bg-gradient-to-b from-[#0414ff] via-[#010ce0] to-[#00059c] px-6 pt-5">
-              <div className="mx-auto mb-7 h-[22px] w-[84px] rounded-full bg-black" />
-              <div className="font-[family-name:var(--font-instrument-serif)] italic text-[66px] leading-[0.88] tracking-[-0.03em] text-white">
-                <span className="block">Republic.</span>
-                <span className="block">Prédio</span>
-                <span className="block">Condô.</span>
-              </div>
-              <p className="mt-8 border-l border-white/70 pl-3.5 text-[15px] font-light italic leading-snug text-white/90">
-                Transforme seu condomínio num{" "}
-                <strong className="font-semibold text-white">
-                  país desenvolvido e organizado.
-                </strong>
-              </p>
-            </div>
+            </p>
           </div>
         </div>
       </div>
